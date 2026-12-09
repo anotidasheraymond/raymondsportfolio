@@ -128,6 +128,19 @@ export const WORKS: Work[] = [
       { k: 'Tie-in', v: 'Foot Locker Canada' },
     ],
   },
+  {
+    id: 'cbl', n: '06', title: 'Crane Basketball League', kind: 'Sports content', year: '2022–24', tag: 'CAMPAIGN + VIDEO',
+    role: 'Photography · video · edit · sponsor content',
+    bullets: [
+      'Shot and edited season 5 video and film photography for the league, published on the cbl.league Instagram account, and kept shooting through the 2024 season.',
+      'Produced sponsor content from a league event with Spider Tech Tape and Red Bull Canada.',
+    ],
+    specs: [
+      { k: 'Client', v: 'Crane Basketball League' },
+      { k: 'Output', v: 'Video · film photography' },
+      { k: 'Sponsors', v: 'Spider Tech Tape · Red Bull Canada' },
+    ],
+  },
 ]
 
 export const CHIPS = ['All', 'Brand + social', 'UX + product', 'Campaign + video', 'Photography'] as const

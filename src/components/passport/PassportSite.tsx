@@ -6,7 +6,7 @@ import Word from './Lettering'
 import Overlay, { type OverlayState } from './Overlay'
 import {
   Cover, Endpaper, IdentityPage, VisaPage, HostfullyVisa, CampaignsPage, CaseFilesPage, MotionPage,
-  EarlierPage, SkillsPage, HardwarePage, ContactPage, BeforeAfterPage, StoriesPage, IndependentPage, C54Visa, BioPage,
+  EarlierPage, SkillsPage, HardwarePage, ContactPage, BeforeAfterPage, StoriesPage, ConferencePage, ClientEventsPage, IndependentPage, C54Visa, BioPage,
   type Side, type Opener,
 } from './Pages'
 import { VentureVisa, DoghairAnnex, PetworkingAnnex, HoardAnnex, DuckAnnex, PetworkingScreens, PetworkingBuild, HoardScreens, HoardBuild } from './Ventures'
@@ -17,7 +17,7 @@ import './passport.css'
 
 type Stage = 'coin' | 'charging' | 'burst' | 'cover'
 
-const PAGE_COUNT = 30
+const PAGE_COUNT = 32
 const LEAF_COUNT = PAGE_COUNT / 2 + 1
 const LAST_SPREAD_PAGE = PAGE_COUNT - 2
 
@@ -53,15 +53,17 @@ function renderPage(i: number, side: Side, active: boolean, open: Opener): React
     case 18: return <CaseFilesPage side={side} folio={folio} open={open} />
     case 19: return <MotionPage side={side} folio={folio} />
     case 20: return <StoriesPage side={side} folio={folio} open={open} />
-    case 21: return <VisaPage visa={visa('hostaway')} side={side} folio={folio} active={active} />
-    case 22: return <VisaPage visa={visa('shopify')} side={side} folio={folio} active={active} />
-    case 23: return <C54Visa side={side} folio={folio} active={active} open={open} />
-    case 24: return <EarlierPage side={side} folio={folio} active={active} />
-    case 25: return <IndependentPage ids={['pretty', 'crane']} head="Video & campaigns" side={side} folio={folio} open={open} />
-    case 26: return <IndependentPage ids={['vineland']} head="Photography" side={side} folio={folio} open={open} />
-    case 27: return <HardwarePage side={side} folio={folio} active={active} />
-    case 28: return <SkillsPage side={side} folio={folio} />
-    case 29: return <ContactPage side={side} folio={folio} />
+    case 21: return <ConferencePage side={side} folio={folio} open={open} />
+    case 22: return <ClientEventsPage side={side} folio={folio} open={open} />
+    case 23: return <VisaPage visa={visa('hostaway')} side={side} folio={folio} active={active} />
+    case 24: return <VisaPage visa={visa('shopify')} side={side} folio={folio} active={active} />
+    case 25: return <C54Visa side={side} folio={folio} active={active} open={open} />
+    case 26: return <EarlierPage side={side} folio={folio} active={active} />
+    case 27: return <IndependentPage ids={['cbl', 'crane']} head="Video & campaigns" side={side} folio={folio} open={open} />
+    case 28: return <IndependentPage ids={['pretty', 'vineland']} head="Campaigns & photography" side={side} folio={folio} open={open} />
+    case 29: return <HardwarePage side={side} folio={folio} active={active} />
+    case 30: return <SkillsPage side={side} folio={folio} />
+    case 31: return <ContactPage side={side} folio={folio} />
     default: return null
   }
 }

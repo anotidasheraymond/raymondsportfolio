@@ -332,6 +332,42 @@ export function StoriesPage({ side, folio, open }: { side: Side; folio: number; 
   )
 }
 
+/* ---------- Hostfully conferences ---------- */
+
+function EventPhoto({ src, ratio, caption, open }: { src: string; ratio: string; caption: string; open: Opener }) {
+  return (
+    <button className="pp-thumb" style={{ aspectRatio: ratio, width: '100%' }} onClick={() => open.openImage(src, caption)} aria-label={`View ${caption}`}>
+      <Image src={src} alt={caption} fill unoptimized style={{ objectFit: 'cover' }} />
+    </button>
+  )
+}
+
+export function ConferencePage({ side, folio, open }: { side: Side; folio: number; open: Opener }) {
+  return (
+    <Paper side={side} folio={folio} head={['Annex E · Conferences', 'Hostfully']} className="pp-annex">
+      <div className="pp-annex-title">
+        <h3>Booth design</h3>
+        <p>I designed Hostfully&rsquo;s booths for VRMA Phoenix (2024), VRMA Las Vegas (2025) and ExpoRV Mexico City (2026), and helped organize the conference setups and handled AV.</p>
+      </div>
+      <EventPhoto src="/img/passport/vrma-phoenix-2024-team.jpg" ratio="4 / 3" caption="Hostfully booth · VRMA Phoenix 2024 · Photo: Hostfully" open={open} />
+      <p className="pp-label">VRMA Phoenix 2024 · Photo: Hostfully</p>
+    </Paper>
+  )
+}
+
+export function ClientEventsPage({ side, folio, open }: { side: Side; folio: number; open: Opener }) {
+  return (
+    <Paper side={side} folio={folio} head={['Annex F · Client events', 'Hostfully']} className="pp-annex">
+      <div className="pp-annex-title">
+        <h3>Events and booth floor</h3>
+        <p>I ran Hostfully&rsquo;s client events and afterparties at VRMA in 2024 and 2025, bringing in financial, marketing and merchandise contributions from partners. On the floor I demonstrated the product to prospective clients and collected leads.</p>
+      </div>
+      <EventPhoto src="/img/passport/vrma-phoenix-2024-booth.jpg" ratio="16 / 9" caption="At the booth · VRMA Phoenix 2024 · Photo: Hostfully" open={open} />
+      <p className="pp-label">VRMA Phoenix 2024 · Photo: Hostfully</p>
+    </Paper>
+  )
+}
+
 /* ---------- independent work ---------- */
 
 export function IndependentPage({ ids, head, side, folio, open }: { ids: string[]; head: string; side: Side; folio: number; open: Opener }) {
@@ -349,7 +385,7 @@ export function IndependentPage({ ids, head, side, folio, open }: { ids: string[
             {(solo ? w.bullets : w.bullets.slice(0, 2)).map((b) => <p key={b} className="pp-proj-lede">{b}</p>)}
             {w.shots && w.shots.length > 0 && (
               <div className="pp-proj-shots">
-                {w.shots.slice(0, solo ? 8 : 4).map((s) => (
+                {w.shots.slice(0, solo ? 8 : 2).map((s) => (
                   <button key={s.src} className="pp-thumb" onClick={() => open.openImage(s.src, `${w.title} · ${s.caption}`)} aria-label={`View ${s.caption}`}>
                     <Image src={s.src} alt={s.caption} fill unoptimized style={{ objectFit: 'cover' }} />
                   </button>
