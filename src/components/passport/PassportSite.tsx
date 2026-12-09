@@ -17,7 +17,7 @@ import './passport.css'
 
 type Stage = 'coin' | 'charging' | 'burst' | 'cover'
 
-const PAGE_COUNT = 32
+const PAGE_COUNT = 34
 const LEAF_COUNT = PAGE_COUNT / 2 + 1
 const LAST_SPREAD_PAGE = PAGE_COUNT - 2
 
@@ -59,11 +59,13 @@ function renderPage(i: number, side: Side, active: boolean, open: Opener): React
     case 24: return <VisaPage visa={visa('shopify')} side={side} folio={folio} active={active} />
     case 25: return <C54Visa side={side} folio={folio} active={active} open={open} />
     case 26: return <EarlierPage side={side} folio={folio} active={active} />
-    case 27: return <IndependentPage ids={['cbl', 'crane']} head="Video & campaigns" side={side} folio={folio} open={open} />
-    case 28: return <IndependentPage ids={['pretty', 'vineland']} head="Campaigns & photography" side={side} folio={folio} open={open} />
-    case 29: return <HardwarePage side={side} folio={folio} active={active} />
-    case 30: return <SkillsPage side={side} folio={folio} />
-    case 31: return <ContactPage side={side} folio={folio} />
+    case 27: return <IndependentPage ids={['cbl']} head="Crane Basketball League" side={side} folio={folio} open={open} />
+    case 28: return <IndependentPage ids={['crane']} head="Crane Apparel" side={side} folio={folio} open={open} />
+    case 29: return <IndependentPage ids={['pretty']} head="Pretty Apparel" side={side} folio={folio} open={open} />
+    case 30: return <IndependentPage ids={['vineland']} head="Vineland Estates" side={side} folio={folio} open={open} />
+    case 31: return <HardwarePage side={side} folio={folio} active={active} />
+    case 32: return <SkillsPage side={side} folio={folio} />
+    case 33: return <ContactPage side={side} folio={folio} />
     default: return null
   }
 }
