@@ -248,6 +248,11 @@ export const EDUCATION_LINE = {
   year: '2019',
   gpa: '4.0',
   credentials: 'Performance accreditations: Canadian Music Week, Toronto (2017) · E.L.E Festival, Ottawa (2017)',
+  links: [
+    { label: 'Watch: Live at Canadian Music Week', href: 'https://www.youtube.com/watch?v=HJQxipExtgQ' },
+    { label: 'SoundCloud', href: 'https://soundcloud.com/probablyraymond' },
+    { label: 'Spotify', href: 'https://open.spotify.com/artist/0fZvpW9A59Nqx6tWuoOQvt' },
+  ],
 }
 
 export const HARDWARE_PROJECT = {

@@ -123,7 +123,7 @@ export default function TextEdition() {
       <ul>{EARLIER.map((e) => <li key={e.id}>{e.role}, {e.org} ({e.date})</li>)}</ul>
 
       <h2>Studies and credentials</h2>
-      <p>{EDUCATION_LINE.program}, {EDUCATION_LINE.school}, {EDUCATION_LINE.year}, GPA {EDUCATION_LINE.gpa}. {EDUCATION_LINE.credentials}.</p>
+      <p>{EDUCATION_LINE.program}, {EDUCATION_LINE.school}, {EDUCATION_LINE.year}, GPA {EDUCATION_LINE.gpa}. {EDUCATION_LINE.credentials}. {EDUCATION_LINE.links.map((l) => <span key={l.href}><a href={l.href}>{l.label}</a> </span>)}</p>
 
       <h2>Skills</h2>
       <ul>{SKILL_GROUPS.map((g) => <li key={g.k}><strong>{g.k}:</strong> {g.v}</li>)}</ul>

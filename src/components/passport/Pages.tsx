@@ -483,6 +483,7 @@ export function HardwarePage({ side, folio, active }: { side: Side; folio: numbe
         <b>{EDUCATION_LINE.program}</b>
         <span>{EDUCATION_LINE.school} · {EDUCATION_LINE.year} · GPA {EDUCATION_LINE.gpa}</span>
         <span>{EDUCATION_LINE.credentials}</span>
+        <Links links={EDUCATION_LINE.links} />
       </div>
     </Paper>
   )
