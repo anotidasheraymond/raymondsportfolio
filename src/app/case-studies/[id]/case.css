@@ -1,0 +1,85 @@
+/* Case-study pages: the passport's paper, ink and type, laid out as a reading page. */
+
+.cs {
+  --ink: #1f1a14; --ink-2: #5c4a3d; --label: #7a6549; --rule: #e2d8c2; --edge: #d8ccb0;
+  --paper: #fbf7ec; --ox: #4a1d1d; --terra: #b85f2e;
+  min-height: 100dvh;
+  background: #f8f4eb;
+  color: var(--ink);
+  font-family: var(--pp-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: clamp(14px, 3vw, 32px);
+}
+.cs a { color: var(--ox); text-decoration: underline; text-decoration-color: rgba(74, 29, 29, .3); text-underline-offset: 3px; }
+.cs a:hover { text-decoration-color: var(--ox); }
+.cs :focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+
+.cs-top {
+  max-width: 760px; margin: 0 auto 14px;
+  display: flex; justify-content: space-between; gap: 16px; align-items: center;
+  font: 500 11px/1.4 var(--pp-mono), monospace; letter-spacing: .16em; text-transform: uppercase;
+}
+.cs-top a { text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid rgba(74, 29, 29, .25); }
+
+.cs-doc {
+  max-width: 760px; margin: 0 auto;
+  background: var(--paper); border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(216, 204, 176, .7), 0 24px 54px rgba(51, 37, 29, .14);
+  padding: clamp(22px, 5vw, 56px);
+}
+
+.cs-label { font: 500 11px/1.3 var(--pp-mono), monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--label); margin: 0; }
+
+.cs-head h1 { font-size: clamp(28px, 5.4vw, 46px); font-weight: 700; letter-spacing: -.028em; line-height: 1.05; margin: 10px 0 14px; }
+.cs-sub { font-size: clamp(16px, 2.2vw, 19px); line-height: 1.5; color: var(--ink-2); }
+.cs-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
+.cs-meta dd { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
+
+.cs-imgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 28px 0 8px; }
+.cs-imgs figure { margin: 0; }
+.cs-imgs img { width: 100%; height: auto; display: block; border-radius: 3px; border: 1px solid var(--edge); }
+.cs-imgs figcaption { margin-top: 8px; }
+
+.cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 28px 0 0; }
+.cs-stats > div { display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 1px solid var(--rule); border-radius: 3px; background: #fdfaf1; }
+.cs-stats b { font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: var(--ox); }
+.cs-stats span { font: 500 11px/1.3 var(--pp-mono), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
+.cs-stats em { font-style: normal; font-size: 13px; color: var(--ink-2); }
+.cs-stats .cs-label { grid-column: 1 / -1; }
+
+.cs-flow { margin: 28px 0 0; }
+.cs-flow ol { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.cs-flow li { display: flex; gap: 12px; padding: 11px 14px; border: 1px solid var(--rule); background: #fdfaf1; border-radius: 3px; font-size: 15px; }
+.cs-flow li span { font-family: var(--pp-mono), monospace; color: var(--terra); }
+
+.cs-panel { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.cs-panel h2 { font: 500 12px/1.3 var(--pp-mono), monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--terra); margin: 0 0 12px; }
+.cs-lede { font-size: clamp(18px, 2.4vw, 21px); font-weight: 500; line-height: 1.5; margin: 0 0 12px; }
+.cs-panel p { font-size: 16.5px; line-height: 1.65; color: #3b3128; margin: 12px 0; }
+.cs-panel h3 { font-size: 15px; font-weight: 600; margin: 20px 0 8px; }
+.cs-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cs-panel li { position: relative; padding-left: 18px; font-size: 16px; line-height: 1.55; color: #3b3128; }
+.cs-panel li::before { content: ''; position: absolute; left: 2px; top: .72em; width: 6px; height: 1px; background: var(--terra); }
+.cs-panel .cs-close { font-style: italic; color: var(--ox); border-left: 2px solid var(--terra); padding-left: 14px; }
+
+.cs-links { display: flex; flex-direction: column; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.cs-links a { font: 500 13.5px/1.4 var(--pp-mono), monospace; padding: 10px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.cs-links a:hover { color: var(--terra); }
+
+.cs-skills { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-skills li { font: 500 10.5px/1 var(--pp-mono), monospace; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--edge); border-radius: 999px; color: #6b5a42; }
+
+.cs-more { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.cs-more ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.cs-more li { display: flex; flex-direction: column; gap: 2px; }
+.cs-more li a { font-weight: 600; font-size: 17px; }
+.cs-more li span { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+
+.cs-foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--rule); font: 400 12.5px/1.6 var(--pp-mono), monospace; color: var(--ink-2); }
+.cs-foot p { margin: 0 0 4px; }
+
+@media print {
+  .cs { background: #fff; padding: 0; }
+  .cs-top { display: none; }
+  .cs-doc { box-shadow: none; max-width: none; }
+}

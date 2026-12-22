@@ -3,14 +3,14 @@ import type { ReactNode } from 'react'
 import Stamp from './Stamp'
 import Word, { WordInSvg } from './Lettering'
 import PetworkingWordmark from './PetworkingWordmark'
-import BeforeAfterCarousel from './BeforeAfterCarousel'
+import DfccWork from './DfccWork'
 import OledDisplay from './OledDisplay'
 import FitBody from './FitBody'
 import {
-  IDENTITY, VISAS, EARLIER, EDUCATION_LINE, HARDWARE_PROJECT, SKILL_GROUPS, EXTRA_SHOTS, JUNCTION_HOUSE, LINKEDIN, mrz,
+  IDENTITY, VISAS, EARLIER, EDUCATION_LINE, HARDWARE_PROJECT, SKILL_GROUPS, EXTRA_SHOTS, JUNCTION_HOUSE, LINKEDIN, BOOTH_DESIGN, CLIENT_EVENTS, mrz,
   type Visa,
 } from '@/lib/passport'
-import { WORKS, STATS, STUDIES, FILMS, REELS, CONTACT, BEST_FIT, SOCIAL } from '@/lib/content'
+import { WORKS, STATS, STUDIES, FILMS, REELS, CONTACT, BEST_FIT, SOCIAL, CAMPAIGN_POSTS } from '@/lib/content'
 
 export type Side = 'left' | 'right'
 export type Opener = {
@@ -37,6 +37,18 @@ export function Paper({ side, head, folio, children, className = '', mrzLines }:
       <FitBody className={`pp-body${mrzLines ? ' has-mrz' : ''}`} group={className.includes('pp-visa') ? `visa-spread-${Math.floor((folio - 1) / 2)}` : undefined}>{children}</FitBody>
       {mrzLines && <Mrz lines={mrzLines} />}
       <div className="pp-folio" aria-hidden="true">{String(folio).padStart(2, '0')}</div>
+    </div>
+  )
+}
+
+/** Live pages for a visa or project: outside sites open in a new tab, this site's own pages in the same one. */
+export function Links({ links }: { links?: { label: string; href: string }[] }) {
+  if (!links?.length) return null
+  return (
+    <div className="pp-vlinks">
+      {links.map((l) => l.href.startsWith('/')
+        ? <a key={l.href} href={l.href}>{l.label} →</a>
+        : <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>)}
     </div>
   )
 }
@@ -173,6 +185,7 @@ export function VisaPage({ visa, side, folio, active, children }: { visa: Visa; 
       <ul className="pp-remarks">
         {visa.remarks.map((r) => <li key={r}>{noOrphan(r)}</li>)}
       </ul>
+      <Links links={visa.links} />
       {children}
     </Paper>
   )
@@ -199,11 +212,7 @@ export function HostfullyVisa({ side, folio, active }: { side: Side; folio: numb
 export function BeforeAfterPage({ side, folio, open }: { side: Side; folio: number; open: Opener }) {
   return (
     <Paper side={side} folio={folio} head={['Annex · Before / After', 'Durham FCC']} className="pp-annex">
-      <div className="pp-annex-title">
-        <h3>Website refresh</h3>
-        <p>durhamfcc.org, rebuilt and live: every page before and after, plus the six pages it added. Tap a slide to see it full screen.</p>
-      </div>
-      <BeforeAfterCarousel onOpen={open.openImage} />
+      <DfccWork onOpen={open.openImage} />
     </Paper>
   )
 }
@@ -243,6 +252,7 @@ export function CampaignsPage({ side, folio, open }: { side: Side; folio: number
           </button>
         ))}
       </div>
+      <Links links={CAMPAIGN_POSTS} />
     </Paper>
   )
 }
@@ -347,7 +357,7 @@ export function ConferencePage({ side, folio, open }: { side: Side; folio: numbe
     <Paper side={side} folio={folio} head={['Annex E · Conferences', 'Hostfully']} className="pp-annex">
       <div className="pp-annex-title">
         <h3>Booth design</h3>
-        <p>I designed Hostfully&rsquo;s booths for VRMA Phoenix (2024), VRMA Las Vegas (2025) and ExpoRV Mexico City (2026), and helped organize the conference setups and handled AV.</p>
+        <p>{BOOTH_DESIGN}</p>
       </div>
       <EventPhoto src="/img/passport/vrma-phoenix-2024-team.jpg" ratio="4 / 3" caption="Hostfully booth · VRMA Phoenix 2024 · Photo: Hostfully" open={open} />
       <p className="pp-label">VRMA Phoenix 2024 · Photo: Hostfully</p>
@@ -360,7 +370,7 @@ export function ClientEventsPage({ side, folio, open }: { side: Side; folio: num
     <Paper side={side} folio={folio} head={['Annex F · Client events', 'Hostfully']} className="pp-annex">
       <div className="pp-annex-title">
         <h3>Events and booth floor</h3>
-        <p>I ran Hostfully&rsquo;s client events and afterparties at VRMA in 2024 and 2025, bringing in financial, marketing and merchandise contributions from partners. On the floor I demonstrated the product to prospective clients and collected leads.</p>
+        <p>{CLIENT_EVENTS}</p>
       </div>
       <EventPhoto src="/img/passport/vrma-phoenix-2024-booth.jpg" ratio="16 / 9" caption="At the booth · VRMA Phoenix 2024 · Photo: Hostfully" open={open} />
       <p className="pp-label">VRMA Phoenix 2024 · Photo: Hostfully</p>
@@ -383,6 +393,7 @@ export function IndependentPage({ ids, head, side, folio, open }: { ids: string[
               <span className="pp-label">{w.kind}{' · '}{w.year}</span>
             </div>
             {(solo ? w.bullets : w.bullets.slice(0, 2)).map((b) => <p key={b} className="pp-proj-lede">{b}</p>)}
+            <Links links={w.links} />
             {w.shots && w.shots.length > 0 && (
               <div className="pp-proj-shots">
                 {w.shots.slice(0, solo ? 8 : 2).map((s) => (

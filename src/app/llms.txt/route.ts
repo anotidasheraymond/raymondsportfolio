@@ -1,5 +1,6 @@
 import { VISAS, VENTURES, EARLIER, SKILL_GROUPS, PROJECT_LINE, HARDWARE_PROJECT } from '@/lib/passport'
 import { CONTACT, HERO_LEDE, STATS, STUDIES, WORKS, SOCIAL } from '@/lib/content'
+import { caseStudyPath } from '@/lib/site'
 
 // A plain-text profile for answer engines (llmstxt.org), built from the same data the site
 // renders, so it can never say more than the pages do.
@@ -31,16 +32,16 @@ export function GET() {
     ...STATS.map((s) => `- ${s.final}: ${s.label} (Hostfully)`),
     '',
     '## Experience',
-    ...VISAS.map((v) => `- ${v.title}, ${v.org} (${v.orgLine}) — ${v.from} to ${v.until}, ${v.place}. ${v.remarks[0]}`),
+    ...VISAS.map((v) => `- ${v.title}, ${v.org} (${v.orgLine}) — ${v.from} to ${v.until}, ${v.place}. ${v.remarks[0]}${v.links?.length ? ` (${v.links.map((l) => (l.href.startsWith('/') ? `${l.label}: ${site}${l.href}` : `${l.label}: ${l.href}`)).join('; ')})` : ''}`),
     '',
     '## Earlier roles',
     ...EARLIER.map((e) => `- ${e.role}, ${e.org} — ${e.date}`),
     '',
     '## Case studies',
-    ...STUDIES.map((s) => `- ${s.title}: ${s.sub}`),
+    ...STUDIES.map((s) => `- [${s.title}](${site}${caseStudyPath(s.id)}): ${s.sub}`),
     '',
     '## Independent work',
-    ...WORKS.filter((w) => w.id !== 'hostfully' && w.id !== 'hoard').map((w) => `- ${w.title} (${w.kind}, ${w.year}): ${w.bullets[0]}`),
+    ...WORKS.filter((w) => w.id !== 'hostfully' && w.id !== 'hoard').map((w) => `- ${w.title} (${w.kind}, ${w.year}): ${w.bullets[0]}${w.links?.length ? ` (${w.links.map((l) => `${l.label}: ${l.href}`).join('; ')})` : ''}`),
     `- ${HARDWARE_PROJECT.name} (${HARDWARE_PROJECT.kind}): ${HARDWARE_PROJECT.text}`,
     `- ${PROJECT_LINE.name} (${PROJECT_LINE.kind}): ${PROJECT_LINE.text}`,
     '',
@@ -48,7 +49,9 @@ export function GET() {
     ...SKILL_GROUPS.map((g) => `- ${g.k}: ${g.v}`),
     '',
     '## Pages',
-    `- [Interactive portfolio passport](${site}/)`,
+    `- [Interactive portfolio passport](${site}/): the full portfolio, also present as plain text in the page source`,
+    ...STUDIES.map((s) => `- [${s.title}](${site}${caseStudyPath(s.id)})`),
+    `- [Resume (PDF)](${site}${CONTACT.resume})`,
     '',
   ]
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })

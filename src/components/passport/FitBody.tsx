@@ -3,6 +3,8 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 
 const MIN_FIT = 0.75
+/** Phones scroll the page body (passport.css), so type never shrinks below its own size to avoid a scroll. */
+const PHONE_MIN_FIT = 1
 const MAX_FIT = 1.45
 const EASE = 0.97
 
@@ -20,7 +22,7 @@ function settle(key: string) {
 }
 
 /**
- * A page body that fills its paper. It finds the largest scale (0.75 to 1.45) at which the content
+ * A page body that fills its paper. It finds the largest scale (0.75 to 1.45; 1 to 1.45 on phones) at which the content
  * fits without overflowing, so a sparse page grows into its space and a full one shrinks rather than clips, and applies it as --fit, which passport.css uses as `zoom` on the body's
  * content blocks. Refits when the page resizes or an image inside it finishes loading.
  */
@@ -44,11 +46,12 @@ export default function FitBody({ className, children, group }: { className: str
     }
     const fit = () => {
       if (el.clientHeight < 40) return
-      let lo = MIN_FIT, hi = MAX_FIT
+      const minFit = window.matchMedia('(max-width: 760px)').matches ? PHONE_MIN_FIT : MIN_FIT
+      let lo = minFit, hi = MAX_FIT
       if (fits(hi)) { lo = hi } else if (!fits(lo)) { return } else {
         for (let i = 0; i < 9; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid }
       }
-      const best = Math.max(MIN_FIT, lo * EASE)
+      const best = Math.max(minFit, lo * EASE)
       if (!group) { fits(best); return }
       let g = groups.get(group)
       if (!g) { g = new Map(); groups.set(group, g) }

@@ -1,6 +1,7 @@
 import { Space_Grotesk, IBM_Plex_Mono } from 'next/font/google'
 import type { Metadata } from 'next'
 import PassportSite from '@/components/passport/PassportSite'
+import TextEdition from '@/components/passport/TextEdition'
 
 // Passport faces: Space Grotesk + IBM Plex Mono are the Petworking passport
 // pair. The coin's Kenyan Coffee words are baked outlines (coin-lettering.ts),
@@ -14,8 +15,9 @@ export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default function Page() {
   return (
-    <div className={`${sans.variable} ${mono.variable}`}>
+    <main className={`${sans.variable} ${mono.variable}`}>
       <PassportSite />
-    </div>
+      <TextEdition />
+    </main>
   )
 }

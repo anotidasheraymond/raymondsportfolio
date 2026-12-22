@@ -40,6 +40,8 @@ export type Visa = {
   category: string
   remarks: string[]
   stamp: StampSpec
+  /** Live pages for the work, where they exist. */
+  links?: { label: string; href: string }[]
 }
 
 export const IDENTITY = {
@@ -78,6 +80,7 @@ export const VISAS: Visa[] = [
       'Replaced AI-generated imagery with real DFCC photography, and brought every page to readable contrast with keyboard focus outlines and reduced-motion support.',
     ],
     stamp: { die: 'octagon', country: 'CA', ink: INK.terracotta, business: 'Durham FCC', claim: 'Consultant', date: '2026-10-11', year: '2026', rot: -6 },
+    links: [{ label: 'durhamfcc.org', href: 'https://durhamfcc.org' }],
   },
   {
     id: 'hostfully', no: '02', org: 'Hostfully', orgLine: 'Short-term-rental SaaS',
@@ -90,6 +93,10 @@ export const VISAS: Visa[] = [
       'Produced end-to-end creative across copy, graphic design, video and event production, using analytics and A/B testing to improve performance.',
     ],
     stamp: { die: 'star', country: 'US', ink: INK.plum, business: 'Hostfully', claim: 'Marketing', location: 'Mississauga', year: '2023', rot: -3 },
+    links: [
+      { label: 'hostfully.com', href: 'https://www.hostfully.com' },
+      { label: '10th Anniversary case study', href: '/case-studies/anniversary' },
+    ],
   },
   {
     id: 'hostaway', no: '03', org: 'Hostaway', orgLine: 'Vacation-rental software',
@@ -327,6 +334,34 @@ export const JUNCTION_HOUSE = {
     { slug: 'fun-fact', title: 'Fun fact' },
   ],
 }
+
+// Copy for the Hostfully booth and events pages, shared by the passport and the text edition.
+export const BOOTH_DESIGN = 'I designed Hostfully’s booths for VRMA Phoenix (2024), VRMA Las Vegas (2025) and ExpoRV Mexico City (2026), and helped organize the conference setups and handled AV.'
+export const CLIENT_EVENTS = 'I ran Hostfully’s client events and afterparties at VRMA in 2024 and 2025, bringing in financial, marketing and merchandise contributions from partners. On the floor I demonstrated the product to prospective clients and collected leads.'
+export const DFCC_REFRESH = 'durhamfcc.org, rebuilt and live: every page before and after, plus the six pages it added.'
+
+// Social graphics for the Culture and Care Legal Clinic (December 2026).
+export const CLINIC_CREDIT = 'Social campaign for the Culture and Care Legal Clinic, made for Durham Family & Cultural Centre, a charity, and The Law Foundation of Ontario.'
+export const CLINIC_LINK = { label: 'durhamfcc.org/rrr', href: 'https://durhamfcc.org/rrr' }
+export const CLINIC_POSTS = ['Got some questions? We have answers', 'Complete an intake form', 'In person or online', 'Free legal advice', 'What the clinic offers']
+  .map((caption, i) => ({ src: `/img/dfcc/clinic-${i + 1}.webp`, caption }))
+
+/**
+ * One URL fragment per passport page, in page order (PassportSite.renderPage). `/#hoard` opens the passport
+ * on The Hoard's visa, so any page can be linked or shared.
+ */
+export const PAGE_SLUGS = [
+  'identity', 'bio',
+  'doghair', 'doghair-portfolio',
+  'petworking', 'petworking-platform', 'petworking-screens', 'petworking-build',
+  'hoard', 'hoard-coin', 'hoard-screens', 'hoard-build',
+  'duck', 'duck-model',
+  'durham-fcc', 'durham-fcc-before-after',
+  'hostfully', 'hostfully-campaigns', 'hostfully-case-files', 'hostfully-motion', 'hostfully-customer-stories', 'hostfully-booth-design', 'hostfully-events',
+  'hostaway', 'shopify', 'community-54', 'earlier-roles',
+  'crane-basketball-league', 'crane-apparel', 'pretty-apparel', 'vineland-estates',
+  'hardware', 'skills', 'contact',
+] as const
 
 export const LINKEDIN = 'https://www.linkedin.com/in/raymond-chizanga-443175149/'
 

@@ -10,7 +10,7 @@ import {
   type Side, type Opener,
 } from './Pages'
 import { VentureVisa, DoghairAnnex, PetworkingAnnex, HoardAnnex, DuckAnnex, PetworkingScreens, PetworkingBuild, HoardScreens, HoardBuild } from './Ventures'
-import { VISAS } from '@/lib/passport'
+import { VISAS, PAGE_SLUGS } from '@/lib/passport'
 import { CONTACT } from '@/lib/content'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import './passport.css'
@@ -324,8 +324,30 @@ export default function PassportSite() {
   const single = useMediaQuery('(max-width: 760px)')
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
   const timers = useRef<number[]>([])
+  // Deep links (/#hoard) are read once on arrival; until then the address bar is left alone.
+  const [linked, setLinked] = useState(false)
 
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
+
+  // A link to a page opens the passport on that page and skips the coin: whoever follows it asked for the page.
+  useEffect(() => {
+    const apply = () => {
+      const slug = decodeURIComponent(window.location.hash.slice(1))
+      const idx = (PAGE_SLUGS as readonly string[]).indexOf(slug)
+      if (idx < 0) return false
+      setStage('cover')
+      setOpened(true)
+      setPage(idx)
+      return true
+    }
+    apply()
+    // The address bar is the external system here: it is read once on arrival, then written back as pages turn.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLinked(true)
+    const onHash = () => { apply() }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
   const activateCoin = useCallback(() => {
     if (stage !== 'coin') return
@@ -378,6 +400,17 @@ export default function PassportSite() {
 
   const spreadFirst = single ? page : Math.floor(page / 2) * 2
   const visible = single ? [page] : [spreadFirst, spreadFirst + 1]
+
+  // Keep the address in step with the open page so any page can be shared. replaceState: turning pages
+  // should not stack up history entries. A link to the facing page of a spread keeps its own fragment.
+  useEffect(() => {
+    if (!linked) return
+    const here = (PAGE_SLUGS as readonly string[]).indexOf(decodeURIComponent(window.location.hash.slice(1)))
+    const want = opened ? PAGE_SLUGS[single ? page : (here >= 0 && visible.includes(here) ? here : spreadFirst)] : ''
+    const next = `${window.location.pathname}${window.location.search}${want ? `#${want}` : ''}`
+    if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, '', next)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [linked, opened, page, single])
   const pageLabel = visible.map((p) => String(p + 1).padStart(2, '0')).join('–')
 
   const atEnd = single ? page >= PAGE_COUNT - 1 : spreadFirst >= LAST_SPREAD_PAGE

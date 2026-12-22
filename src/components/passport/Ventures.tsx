@@ -19,35 +19,23 @@ const DuckModel = dynamic(() => import('./DuckModel'), { ssr: false })
 
 const venture = (id: string) => VENTURES.find((v) => v.id === id)!
 
-function Links({ links }: { links: { label: string; href: string }[] }) {
-  if (!links.length) return null
-  return (
-    <div className="pp-vlinks">
-      {links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>)}
-    </div>
-  )
-}
-
 function Chips({ chips }: { chips: { k: string; v: string }[] }) {
   return <div className="pp-chips">{chips.map((c) => <span key={c.k}><b>{c.k}</b> {c.v}</span>)}</div>
 }
 
 export function VentureVisa({ id, side, folio, active }: { id: string; side: Side; folio: number; active: boolean }) {
   const v = venture(id)
-  return (
-    <VisaPage visa={v} side={side} folio={folio} active={active}>
-      <Links links={v.links} />
-    </VisaPage>
-  )
+  // The visa page prints the venture's links itself.
+  return <VisaPage visa={v} side={side} folio={folio} active={active} />
 }
 
 export function DoghairAnnex({ side, folio }: { side: Side; folio: number }) {
   const v = venture('doghair')
   const rows = [
-    { label: 'Petworking', sub: 'Founder & CEO · pet care network, in beta in five countries' },
-    { label: 'The Hoard', sub: 'Founder · fan network, live on web and the App Store' },
-    { label: 'D.U.C.K AI', sub: 'On-device language model · in development' },
-    { label: 'Durham FCC', sub: 'Client · Senior Marketing Consultant engagement' },
+    { label: 'Petworking', href: 'https://petworking.pet', sub: 'Founder & CEO · pet care network, in beta in five countries' },
+    { label: 'The Hoard', href: 'https://thehoard.social', sub: 'Founder · fan network, live on web and the App Store' },
+    { label: 'D.U.C.K AI', href: '', sub: 'On-device language model · in development' },
+    { label: 'Durham FCC', href: 'https://durhamfcc.org', sub: 'Client · Senior Marketing Consultant engagement' },
   ]
   return (
     <Paper side={side} folio={folio} head={['Endorsement · Founder', 'DOGHAIR']} className="pp-annex pp-venture pp-venture-doghair">
@@ -61,7 +49,10 @@ export function DoghairAnnex({ side, folio }: { side: Side; folio: number }) {
       <div className="pp-label">The portfolio</div>
       <ul className="pp-dh-list">
         {rows.map((r) => (
-          <li key={r.label}><b>{r.label}</b><span>{r.sub}</span></li>
+          <li key={r.label}>
+            <b>{r.href ? <a className="pp-site-link" href={r.href} target="_blank" rel="noopener noreferrer">{r.label} ↗</a> : r.label}</b>
+            <span>{r.sub}</span>
+          </li>
         ))}
       </ul>
       <Chips chips={v.chips.slice(1)} />
@@ -149,7 +140,7 @@ function ScreensPage({ side, folio, open, name, site, slides, lede }: { side: Si
   return (
     <Paper side={side} folio={folio} head={['Annex · Live platform', name]} className="pp-annex pp-screens">
       <div className="pp-annex-title">
-        <h3>{site}</h3>
+        <h3><a className="pp-site-link" href={`https://${site}`} target="_blank" rel="noopener noreferrer">{site} ↗</a></h3>
         <p>{lede}</p>
       </div>
       <SiteCarousel slides={slides} site={site} onOpen={open.openImage} />

@@ -16,6 +16,8 @@ export type Work = {
   shots?: Shot[]
   bullets: string[]
   specs: Spec[]
+  /** Live pages for the project, where they exist. */
+  links?: { label: string; href: string }[]
 }
 
 export const WORKS: Work[] = [
@@ -70,6 +72,10 @@ export const WORKS: Work[] = [
       { k: 'Stack', v: 'Figma · VS Code · Vercel · Supabase' },
       { k: 'Built', v: 'Marketplace + pricing tool' },
     ],
+    links: [
+      { label: 'thehoard.social', href: 'https://thehoard.social' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/the-hoard/id6771879680' },
+    ],
   },
   {
     id: 'vineland', n: '03', title: 'Vineland Estates Winery', kind: 'Photography', year: '2022', tag: 'PHOTOGRAPHY',
@@ -93,6 +99,7 @@ export const WORKS: Work[] = [
       { k: 'Output', v: 'Flyers · posters · decor' },
       { k: 'Discipline', v: 'Photography' },
     ],
+    links: [{ label: 'vineland.com', href: 'https://vineland.com' }],
   },
   {
     id: 'pretty', n: '04', title: 'Pretty Apparel', kind: 'Launch campaign', year: '2022', tag: 'CAMPAIGN + VIDEO',
@@ -140,6 +147,7 @@ export const WORKS: Work[] = [
       { k: 'Output', v: 'Video · film photography' },
       { k: 'Sponsors', v: 'Spider Tech Tape · Red Bull Canada' },
     ],
+    links: [{ label: '@cbl.league on Instagram', href: 'https://www.instagram.com/cbl.league/' }],
   },
 ]
 
@@ -371,6 +379,16 @@ export type Study = {
   panels: Panel[]
 }
 
+/** Original posts on Hostfully's own accounts, each checked against the artwork shown on the site. */
+export const CAMPAIGN_POSTS = [
+  { label: 'TechTape integration', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7392589560351768576/' },
+  { label: 'NexAero webinar', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7382025945337159680/' },
+  { label: 'Red Lodge success story', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7361812986463731712/' },
+  { label: 'Sanctuary success story', href: 'https://www.instagram.com/p/DNoe1Llhirs/' },
+  { label: 'A Decade of Success', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7388383069336092672/' },
+  { label: 'DBS Summit', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7391225003859599360/' },
+]
+
 export const STUDIES: Study[] = [
   {
     id: 'ai',
@@ -401,6 +419,8 @@ export const STUDIES: Study[] = [
       { label: 'AI Hackathon Series — Part 2', href: 'https://app.livestorm.co/hostfully/hostfullys-ai-hackathon-series-part-2?utm_source=Livestorm+company+page' },
       { label: 'Campaign post on LinkedIn', href: 'https://lnkd.in/p/grT9eq4J' },
       { label: 'Campaign reel on Instagram', href: 'https://www.instagram.com/reels/DJFxRpjvwpm/' },
+      { label: 'Part 1 announcement on LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7321605610544783361/' },
+      { label: 'Hackathon Part 1 on YouTube', href: 'https://www.youtube.com/shorts/rbDCh6V73wY' },
     ],
     skills: ['Customer Lifecycle Marketing', 'Customer Education', 'Partner Marketing', 'Cross-Sell Strategy', 'Webinar Production', 'Campaign Strategy', 'B2B SaaS Marketing', 'Cross-Functional Leadership', 'Partner Management', 'Content Strategy', 'Sales Alignment', 'Customer Success Collaboration', 'Remote Event Production'],
     panels: [
@@ -490,7 +510,7 @@ export const STUDIES: Study[] = [
     figLabel: 'Advocacy lifecycle',
     figNote: 'Review generation as an active growth channel',
     hasRatings: true,
-    hasLinks: false,
+    hasLinks: true,
     stats: RATINGS,
     statsNote: 'Hostfully review platform standing · captured August 2026',
     flow: [
@@ -500,7 +520,10 @@ export const STUDIES: Study[] = [
       { n: '04', label: 'Third-party validation' },
       { n: '05', label: 'Stronger discovery and consideration' },
     ],
-    links: [],
+    links: [
+      { label: 'Ramona Rentals story · LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7420601765118771200/' },
+      { label: 'Hostwell story · LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7448807558586331137/' },
+    ],
     skills: ['Customer Advocacy', 'Reputation Management', 'Lifecycle Marketing', 'Answer Engine Optimization', 'Cross-Functional Activation', 'Campaign Reporting', 'G2', 'Capterra', 'Trustpilot', 'Customer Success Collaboration', 'Sales Enablement'],
     panels: [
       {
@@ -596,7 +619,7 @@ export const STUDIES: Study[] = [
     figLabel: 'Campaign architecture',
     figNote: 'Brand storytelling designed as demand generation',
     hasRatings: true,
-    hasLinks: false,
+    hasLinks: true,
     stats: [
       { platform: 'Impressions', score: '400K+', volume: 'Across 10 weeks' },
       { platform: 'Engagement', score: '42%', volume: 'Campaign content' },
@@ -615,7 +638,14 @@ export const STUDIES: Study[] = [
       { n: '04', label: 'Global localization' },
       { n: '05', label: 'Measurable pipeline' },
     ],
-    links: [],
+    links: [
+      { label: 'A Decade of Success · LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7388383069336092672/' },
+      { label: 'Giveaway · YouTube', href: 'https://www.youtube.com/shorts/doGjIv4QDE4' },
+      { label: 'Sorteo, en español · YouTube', href: 'https://www.youtube.com/shorts/tEFRkDWsJHA' },
+      { label: 'Partner spotlight · YouTube', href: 'https://www.youtube.com/shorts/z_EmF-3Go2c' },
+      { label: 'Team spotlight · YouTube', href: 'https://www.youtube.com/shorts/jnc8a3owwM0' },
+      { label: '7 continents, 7 highlights · YouTube', href: 'https://www.youtube.com/shorts/x3gHtknF4ao' },
+    ],
     skills: ['Integrated Marketing', 'Customer Marketing', 'Demand Generation', 'Brand Strategy', 'Partner Marketing', 'Campaign Localization', 'Executive Communications', 'Webinar Production', 'Cross-Functional Leadership', 'Customer Advocacy', 'Promotional Strategy', 'Campaign Reporting'],
     panels: [
       {

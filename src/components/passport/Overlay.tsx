@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import { STUDIES } from '@/lib/content'
+import { caseStudyPath } from '@/lib/site'
 
 export type OverlayState =
   | { kind: 'image'; src: string; caption: string }
@@ -58,6 +59,7 @@ export default function Overlay({ state, onClose }: { state: OverlayState; onClo
           <div className="pp-label">Case file · {s.label}</div>
           <h2 id="pp-dossier-title">{s.title}</h2>
           <p className="pp-dossier-sub">{s.sub}</p>
+          <a className="pp-dossier-perma" href={caseStudyPath(s.id)}>Open as its own page ↗</a>
           <dl className="pp-dossier-meta">
             {s.meta.map((m) => (
               <div key={m.k}><dt className="pp-label">{m.k}</dt><dd>{m.v}</dd></div>

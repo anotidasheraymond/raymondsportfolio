@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Bebas_Neue, Antonio, Newsreader, JetBrains_Mono } from 'next/font/google'
+import { Newsreader, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { HERO_LEDE, CONTACT, SOCIAL } from '@/lib/content'
+import { HERO_LEDE, CONTACT, SOCIAL, STUDIES } from '@/lib/content'
+import { SITE_URL, caseStudyPath } from '@/lib/site'
 import './globals.css'
 
 export const viewport: Viewport = {
@@ -11,12 +12,12 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-const display = Bebas_Neue({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-display' })
-const cond = Antonio({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], display: 'swap', variable: '--font-cond' })
-const body = Newsreader({ subsets: ['latin'], display: 'swap', variable: '--font-body' })
+// Only the two faces the passport still reads: Newsreader italic (the signature) and JetBrains Mono (the coin).
+// Bebas Neue and Antonio belonged to the retired text-version site and were still downloading on every visit.
+const body = Newsreader({ subsets: ['latin'], style: 'italic', display: 'swap', variable: '--font-body' })
 const mono = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-mono' })
 
-const siteUrl = 'https://raymondchizanga.work'
+const siteUrl = SITE_URL
 
 const TITLE = 'Raymond Chizanga — Founder of DOGHAIR Technologies, Petworking & The Hoard'
 const PHOTO = `${siteUrl}/img/passport/raymond-jeep.webp`
@@ -40,6 +41,8 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: 'Raymond Chizanga',
     type: 'profile',
+    firstName: 'Raymond',
+    lastName: 'Chizanga',
     locale: 'en_CA',
   },
   twitter: { card: 'summary_large_image', title: TITLE, description: HERO_LEDE },
@@ -72,13 +75,14 @@ const jsonLd = {
       '@id': `${siteUrl}/#person`,
       name: 'Raymond Chizanga',
       url: siteUrl,
-      image: PHOTO,
+      image: { '@type': 'ImageObject', url: PHOTO, caption: 'Raymond Chizanga standing in a white Jeep in the hills' },
       jobTitle: 'Senior Marketing Consultant',
       description: HERO_LEDE,
       email: CONTACT.emails.map((e) => `mailto:${e}`),
       telephone: '+1-437-441-9955',
       address: { '@type': 'PostalAddress', addressLocality: 'Mississauga', addressRegion: 'ON', addressCountry: 'CA' },
       worksFor: { '@id': `${siteUrl}/#doghair` },
+      workExample: [{ '@id': `${siteUrl}/#dfcc-site` }],
       founder: [{ '@id': `${siteUrl}/#doghair` }, { '@id': `${siteUrl}/#petworking` }, { '@id': `${siteUrl}/#hoard` }, { '@id': `${siteUrl}/#duck` }],
       hasOccupation: {
         '@type': 'Occupation',
@@ -92,6 +96,8 @@ const jsonLd = {
         'Customer advocacy', 'Video production', 'Event production', 'Salesforce', 'HubSpot', 'Shopify', 'Figma',
       ],
       sameAs: [SOCIAL.linkedin, SOCIAL.instagram],
+      alumniOf: { '@type': 'EducationalOrganization', name: 'Metalworks Institute', address: { '@type': 'PostalAddress', addressLocality: 'Mississauga', addressRegion: 'ON', addressCountry: 'CA' } },
+      subjectOf: STUDIES.map((s) => ({ '@type': 'Article', '@id': `${siteUrl}${caseStudyPath(s.id)}#article`, headline: s.title, url: `${siteUrl}${caseStudyPath(s.id)}` })),
     },
     {
       '@type': 'Organization',
@@ -122,6 +128,14 @@ const jsonLd = {
       parentOrganization: { '@id': `${siteUrl}/#doghair` },
     },
     {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#dfcc-site`,
+      url: 'https://durhamfcc.org',
+      name: 'Durham Family & Cultural Centre',
+      description: 'Website of the Durham Family & Cultural Centre, a charity in Ajax, Ontario, rebuilt on Squarespace by Raymond Chizanga through DOGHAIR Technologies and live in October 2026.',
+      creator: { '@id': `${siteUrl}/#person` },
+    },
+    {
       '@type': 'SoftwareApplication',
       '@id': `${siteUrl}/#duck`,
       name: 'D.U.C.K AI',
@@ -135,7 +149,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${cond.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en-CA" className={`${body.variable} ${mono.variable}`}>
       <body>
         {children}
         <script

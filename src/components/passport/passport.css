@@ -7,7 +7,7 @@
 .pp-root {
   --ink: #1f1a14;
   --ink-2: #5c4a3d;
-  --label: #8a7558;
+  --label: #7a6549;
   --rule: #e2d8c2;
   --edge: #d8ccb0;
   --paper: #fbf7ec;
@@ -38,7 +38,7 @@
   transition: opacity .5s ease;
 }
 .pp-bg-pattern { position: absolute; inset: 0; background: #f8f4eb; transition: opacity 1.6s ease .2s; overflow: hidden; }
-.pp-bg-waves { position: absolute; inset: -20% 0; background-size: 320px 160px; }
+.pp-bg-waves { position: absolute; top: -20%; bottom: -20%; left: -320px; right: 0; background-size: 320px 160px; will-change: transform; }
 .pp-bg-waves.a { animation: ppWaveA 38s linear infinite; }
 .pp-bg-waves.b { background-position: 320px 80px; animation: ppWaveB 54s linear infinite; }
 .pp-bg-rosette {
@@ -221,6 +221,7 @@
   background-size: 260% 100%; background-position: 120% 0;
   animation: ppSheen 5.5s ease-in-out 1.2s infinite;
 }
+.pp-book.is-open .pp-cover::after, .pp-single.is-open .pp-cover::after { animation: none; }
 .pp-cover-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 7.4cqw; background: var(--ox-2); box-shadow: 1px 0 0 rgba(214, 178, 122, .24); }
 .pp-cover-thread {
   position: absolute; left: 3.3cqw; top: 7.4cqw; bottom: 7.4cqw; width: 2px;
@@ -750,6 +751,8 @@
 .pp-dossier > *:not(.pp-guilloche) { position: relative; }
 .pp-dossier h2 { font-size: clamp(26px, 4.4vw, 40px); font-weight: 700; letter-spacing: -.028em; line-height: 1.05; margin: 8px 0 12px; }
 .pp-dossier-sub { font-size: clamp(15px, 1.8vw, 18px); line-height: 1.5; color: var(--ink-2); }
+.pp-dossier-perma { display: inline-block; margin-top: 10px; font-family: var(--pp-mono), monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ox); border-bottom: 1px solid rgba(74, 29, 29, .3); padding-bottom: 2px; }
+.pp-dossier-perma:hover { color: var(--terra); border-color: var(--terra); }
 .pp-dossier-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); }
 .pp-dossier-meta dd { margin: 3px 0 0; font-size: 14px; line-height: 1.4; }
 .pp-dossier-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0; }
@@ -910,8 +913,9 @@
 }
 
 /* ---------- keyframes ---------- */
-@keyframes ppWaveA { from { background-position: 0 0; } to { background-position: 320px 0; } }
-@keyframes ppWaveB { from { background-position: 320px 80px; } to { background-position: 0 80px; } }
+/* One tile of travel on a layer one tile wider than the screen: a seamless loop that never repaints. */
+@keyframes ppWaveA { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(320px, 0, 0); } }
+@keyframes ppWaveB { from { transform: translate3d(320px, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 @keyframes ppSpin { to { transform: rotate(360deg); } }
 @keyframes ppPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @keyframes ppCharge {
@@ -946,7 +950,8 @@
   .coinPop, .coinFloat, .holoShimmer, .holoScan, .holoFlicker, .coinGlitchR, .coinGlitchC,
   .pp-bg-waves, .pp-bg-rosette, .pp-cover::after { animation: none !important; }
   .pp-stamp { opacity: 1; transform: rotate(var(--rot)); }
-  .pp-leaf, .pp-book, .pp-single-cover { transition-duration: .01ms !important; }
+  .pp-leaf, .pp-book, .pp-single-cover, .pp-strip, .pp-track { transition-duration: .01ms !important; }
+  .pp-open-cta, .pp-coin-hint, .pp-cover::after { animation: none !important; }
 }
 
 /* ---------- founder visas & annexes ---------- */
@@ -1146,3 +1151,23 @@
 .pp-build-stats span { font-family: var(--pp-mono), monospace; font-size: clamp(7.5px, 1.7cqw, 10px); letter-spacing: .1em; text-transform: uppercase; color: var(--label); line-height: 1.3; }
 .pp-build-eng { font-size: clamp(10px, 2.25cqw, 12.5px); line-height: 1.45; color: var(--ink-2); margin-top: 2.4cqw; text-wrap: pretty; }
 .pp-build .pp-chips { margin-top: 2cqw; }
+
+/* ---------- phone type floor ----------
+   The page is drawn at ~345px wide, so the cqw-based sizes bottom out on their clamp minimums, some of which
+   are 6 to 8px. On phones the body scrolls (FitBody keeps type at full size), so small print is raised to a
+   readable floor rather than shrunk. Decorative micro-type (the machine-readable strips, the OLED art) is untouched. */
+@media (max-width: 760px) {
+  .pp-stats span, .pp-film-meta, .pp-file-tab, .pp-legend em { font-size: 9px; }
+  .pp-story-title, .pp-legend span, .pp-chips span, .pp-hw-chip, .pp-file-text em, .pp-toc-sub { font-size: 10px; }
+  .pp-remarks li, .pp-legend b, .pp-attached-text, .pp-reels a { font-size: 11px; }
+}
+
+/* The live site's name on its screens page is a link to the site. */
+.pp-site-link { color: inherit; border-bottom: 1px solid var(--edge); transition: color .2s, border-color .2s; }
+.pp-site-link:hover { color: var(--terra); border-color: var(--terra); }
+
+/* Legal clinic graphics: three across, at the posts' own 4:5. */
+.pp-dfcc-tabs { display: flex; gap: 8px; margin-bottom: 1.6cqw; }
+.pp-dfcc-tabs [aria-pressed="true"] { background: #4636c2; border-color: #4636c2; color: #fdfaf1; }
+.pp-clinic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; margin-top: 2cqw; }
+.pp-clinic .pp-thumb { aspect-ratio: 4 / 5; }

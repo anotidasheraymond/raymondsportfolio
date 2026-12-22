@@ -1,16 +1,16 @@
 import type { MetadataRoute } from 'next'
 import { WORKS, STUDIES } from '@/lib/content'
-import { JUNCTION_HOUSE, EXTRA_SHOTS } from '@/lib/passport'
+import { JUNCTION_HOUSE, EXTRA_SHOTS, CLINIC_POSTS } from '@/lib/passport'
 import { DFCC_BEFORE_AFTER } from '@/lib/dfcc'
+import { SITE_URL as SITE, abs, caseStudyPath } from '@/lib/site'
 
-const SITE = 'https://raymondchizanga.work'
-const abs = (p: string) => `${SITE}${p}`
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
   const images = [
     '/img/passport/raymond-jeep.webp',
     ...DFCC_BEFORE_AFTER.map((s) => s.src),
+    ...CLINIC_POSTS.map((s) => s.src),
     ...(WORKS.find((w) => w.id === 'hostfully')?.shots ?? []).map((s) => s.src),
     ...EXTRA_SHOTS.map((s) => s.src),
     ...WORKS.filter((w) => w.id !== 'hostfully').flatMap((w) => (w.shots ?? []).map((s) => s.src)),
@@ -26,6 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
   return [
     { url: SITE, lastModified, changeFrequency: 'monthly', priority: 1, images: [...new Set(images)].map(abs), videos },
+    ...STUDIES.map((s) => ({
+      url: abs(caseStudyPath(s.id)),
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+      images: s.images.map((i) => abs(i.src)),
+    })),
     { url: abs('/llms.txt'), lastModified, changeFrequency: 'monthly', priority: 0.5 },
   ]
 }
