@@ -182,6 +182,7 @@ export const VENTURES: Venture[] = [
     ],
     chips: [
       { k: 'Modules', v: 'Pet Passport · Pet Parent OS · Animal World OS · Rescue OS · Research OS · The Petwork · Marketplace' },
+      { k: 'Peak stats', v: '410 peak DAU · 51 registrants · 12,000+ pros listed · 20,000+ spots (Dec 2026)' },
       { k: 'Plans', v: 'Free · Independent $29 · Growth $69 · Multi-site $229 /mo' },
       { k: 'Stack', v: 'Expo · React Native · Next.js · Supabase · Stripe' },
     ],
